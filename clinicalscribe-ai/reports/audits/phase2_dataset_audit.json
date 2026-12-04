@@ -1,0 +1,72 @@
+{
+  "provenance": {
+    "medal": {
+      "paper": "Wen, Lu, & Reddy (2020), ClinicalNLP @ EMNLP / arXiv:2012.13978",
+      "original_repo": "https://github.com/McGill-NLP/medal",
+      "zenodo_record": "https://zenodo.org/records/4482922 (also /4265632)",
+      "hf_mirror": "https://huggingface.co/datasets/McGill-NLP/medal",
+      "hf_mirror_license": "unknown",
+      "zenodo_license": "other-at (Open Access, Attribution)",
+      "repo_code_model_license": "MIT (code/models) and Apache-2.0 (ELECTRA base); does NOT cover dataset text",
+      "underlying_source": "U.S. National Library of Medicine (NLM) PubMed/MEDLINE abstracts",
+      "underlying_terms": "NLM Terms & Conditions require attribution ('Courtesy of the U.S. National Library of Medicine'), no NLM endorsement, and currency/warranty disclaimers. NLM does not claim copyright on abstracts; individual publisher copyrights may apply to underlying abstract text.",
+      "engineering_alert": "McGill-NLP/medal relies on legacy medal.py script; modern Hugging Face datasets / Datasets Server rejects loading scripts (HTTP 501). Phase 3/5 must load raw CSV/ZIP files directly.",
+      "legal_assignment_use": "Suitable for local/Colab academic research and non-commercial fine-tuning with NLM attribution; do NOT redistribute raw PubMed abstract corpora publicly as Apache-2.0/MIT."
+    },
+    "mtsamples": {
+      "original_source": "https://www.mtsamples.com/ (MTHelpLine / MTSamples user-contributed examples)",
+      "hf_mirrors_audited": [
+        "harishnair04/mtsamples (17,007,236 bytes CSV, 4,999 rows; YAML claims license: apache-2.0)",
+        "galileo-ai/medical_transcription_40 (8,749,877 bytes Parquet, 4,499 train / 500 test; license: empty)"
+      ],
+      "mirror_license_mismatch": "harishnair04/mtsamples labels the repo apache-2.0, which does NOT originate from mtsamples.com. Upstream mtsamples.com permits printing, sharing, or linking sample reports for educational purposes with credit/link to www.mtsamples.com, provided 'as is' with no warranty.",
+      "legal_assignment_use": "Permitted for educational/academic research use with attribution to www.mtsamples.com; avoid claiming commercial Apache-2.0 ownership over scraped MTSamples text and never use as clinical advice."
+    }
+  },
+  "mtsamples_audit": {
+    "source_file": "C:\\Users\\Lenovo\\Desktop\\pr\\clinicalscribe-ai\\data\\raw\\mtsamples.csv",
+    "file_size_bytes": 17007236,
+    "columns": [
+      "",
+      "description",
+      "medical_specialty",
+      "sample_name",
+      "transcription",
+      "keywords"
+    ],
+    "total_records": 4999,
+    "null_counts": {
+      "": 0,
+      "description": 6,
+      "medical_specialty": 0,
+      "sample_name": 0,
+      "transcription": 33,
+      "keywords": 1149
+    },
+    "unique_specialties": 40,
+    "unique_non_empty_transcriptions_exact": 2357,
+    "duplicate_transcription_rows_exact": 2609,
+    "duplicate_transcription_rows_case_insensitive": 2609,
+    "duplicate_specialty_name_transcription_rows": 0,
+    "discharge_summary_rows": 108,
+    "discharge_summary_unique_transcriptions": 108,
+    "discharge_summary_cross_listed_in_other_specialties": 118
+  },
+  "medal_sample_audit": {
+    "sampled_split": "valid.csv",
+    "sampled_rows": 1000,
+    "unique_abstract_ids": 1000,
+    "duplicate_abstract_ids": 0,
+    "unique_texts": 1000,
+    "duplicate_texts": 0,
+    "out_of_bounds_locations": 0,
+    "non_uppercase_target_tokens": 27,
+    "mojibake_pattern_hits": 66,
+    "reported_split_counts": {
+      "train": 3000000,
+      "validation": 1000000,
+      "test": 1000000,
+      "full": 14393619
+    }
+  }
+}

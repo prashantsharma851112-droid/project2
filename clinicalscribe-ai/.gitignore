@@ -1,0 +1,48 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Jupyter & Colab checkpoints
+.ipynb_checkpoints/
+
+# Large data & downloaded datasets (keep tracked .gitkeep and small eval fixtures)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Model weights, adapters, and quantized artifacts
+models/adapters/*
+!models/adapters/.gitkeep
+models/quantized/*
+!models/quantized/.gitkeep
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.pth
+
+# Secrets & environment variables
+.env
+.env.*
+*.pem
+hf_token.txt
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

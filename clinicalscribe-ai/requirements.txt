@@ -1,0 +1,11 @@
+# Core local dependencies (auditing, cleaning, non-LLM baseline, tests)
+pydantic>=2.0,<3.0
+requests>=2.31.0
+rich>=13.0.0
+pytest>=8.0.0
+
+# Dataset inspection & processing (used in Phase 2-3; install as needed)
+datasets>=2.19.0
+huggingface-hub>=0.23.0
+pandas>=2.2.0
+scikit-learn>=1.4.0

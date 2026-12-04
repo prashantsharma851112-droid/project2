@@ -1,0 +1,62 @@
+[project]
+name = "ClinicalScribe AI"
+version = "0.1.0"
+random_seed = 42
+
+[models.primary]
+repo_id = "Qwen/Qwen2.5-1.5B-Instruct"
+safetensors_params = 1543714304
+approx_params_b = 1.54
+preferred_threshold_b = 1.5
+max_allowed_b = 3.0
+license = "apache-2.0"
+gated = false
+note = "1.54B actual parameters slightly exceeds the preferred 1.5B threshold while remaining well below the 3.0B maximum."
+
+[models.fallback]
+repo_id = "Qwen/Qwen2.5-0.5B-Instruct"
+safetensors_params = 494032768
+approx_params_b = 0.49
+license = "apache-2.0"
+gated = false
+note = "Strictly < 1.5B fallback model to test if memory or training fails with primary."
+
+[models.baseline_llm_7b]
+repo_id = "Qwen/Qwen2.5-7B-Instruct"
+safetensors_params = 7615616512
+approx_params_b = 7.62
+license = "apache-2.0"
+gated = false
+quantization = "4bit_nf4"
+note = "Zero-shot 7B-14B Baseline B evaluated in 4-bit NF4 on Colab T4."
+
+[hardware]
+max_gpu_vram_gb = 8.0
+target_training_platform = "Google Colab T4"
+offline_inference_required = true
+cpu_benchmark_required = true
+
+[tasks]
+compulsory_tasks = [
+  "task_1_clinical_abbreviation_disambiguation",
+  "task_2_clinical_note_structuring_and_bilingual_summary",
+]
+supported_languages = ["en", "hi"]
+devanagari_required = true
+
+[datasets]
+medal_hf_mirror = "McGill-NLP/medal"
+mtsamples_sources = [
+  "rungalileo/medical_transcription_40",
+  "mtsamples.com",
+]
+require_provenance_audit = true
+
+[evaluation]
+indian_abbrev_test_size = 100
+adversarial_prompt_min = 20
+adversarial_prompt_max = 30
+baselines_required = 3
+measure_hallucination = true
+measure_omission = true
+measure_cpu_latency = true

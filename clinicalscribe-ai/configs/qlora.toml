@@ -1,0 +1,44 @@
+[quantization]
+load_in_4bit = true
+bnb_4bit_quant_type = "nf4"
+bnb_4bit_compute_dtype = "float16"
+bnb_4bit_use_double_quant = true
+
+[lora]
+r = 16
+lora_alpha = 32
+lora_dropout = 0.05
+bias = "none"
+task_type = "CAUSAL_LM"
+target_modules = [
+  "q_proj",
+  "k_proj",
+  "v_proj",
+  "o_proj",
+  "gate_proj",
+  "up_proj",
+  "down_proj",
+]
+
+[training]
+max_seq_length = 1024
+per_device_train_batch_size = 2
+gradient_accumulation_steps = 8
+learning_rate = 2e-4
+lr_scheduler_type = "cosine"
+warmup_ratio = 0.05
+num_train_epochs = 2
+fp16 = true
+bf16 = false
+gradient_checkpointing = true
+optim = "paged_adamw_8bit"
+logging_steps = 25
+save_strategy = "epoch"
+eval_strategy = "epoch"
+seed = 42
+max_gpu_memory_gb = 8.0
+
+[export]
+quantized_format = "gguf_q4_k_m"
+output_adapter_dir = "models/adapters"
+output_quantized_dir = "models/quantized"

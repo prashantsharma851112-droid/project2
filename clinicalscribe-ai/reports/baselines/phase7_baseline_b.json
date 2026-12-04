@@ -1,0 +1,55 @@
+{
+  "baseline": "Baseline B (Open 7B Instruction Model, 4-bit NF4)",
+  "execution_status": "BLOCKED_NOT_EXECUTED_ON_COLAB",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "fallback_model_id": null,
+  "model_revision": null,
+  "model_type_disclosure": "Zero-shot 7B instruction model (Qwen2.5-7B-Instruct, ~7.62B params, apache-2.0) in 4-bit NF4; enforces 8 GB VRAM ceiling check.",
+  "target_quantization": "4-bit NF4 (bitsandbytes)",
+  "vram_ceiling_gb": 8.0,
+  "fine_tuned": false,
+  "restricted_datasets_status": {
+    "mtsamples": "BLOCKED_LICENCE_NOT_VERIFIED",
+    "medal": "PENDING_INSUFFICIENT_EVIDENCE"
+  },
+  "hardware_preflight_observed": {
+    "timestamp_utc": "2026-12-03T11:47:52.526735+00:00",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.7",
+    "cpu_processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "cpu_logical_cores": 4,
+    "total_ram_gb": 7.84,
+    "avail_ram_gb": 1.16,
+    "cuda_available": false,
+    "gpu_name": null,
+    "total_vram_gb": 0.0,
+    "free_vram_gb": 0.0,
+    "packages": {
+      "torch": false,
+      "transformers": false,
+      "bitsandbytes": false,
+      "accelerate": false,
+      "peft": false,
+      "trl": false,
+      "datasets": false
+    }
+  },
+  "blocker_reasons": [
+    "No CUDA GPU detected locally (nvidia-smi unavailable; Google Colab T4 runtime not attached).",
+    "Required ML packages not installed locally: ['torch', 'transformers', 'bitsandbytes', 'accelerate', 'peft', 'trl', 'datasets'].",
+    "Available local system RAM is 1.16 GB (total 7.84 GB), insufficient for safe local weight loading.",
+    "4-bit NF4 bitsandbytes quantization requires a CUDA GPU with <= 8 GB policy / Colab T4 check."
+  ],
+  "measurements": {
+    "model_load_time_s": null,
+    "peak_vram_gb": null,
+    "avg_inference_latency_s": null,
+    "tokens_per_sec": null,
+    "evaluated_examples": 0,
+    "errors": 4,
+    "skipped_examples": 145
+  },
+  "task1_indian_100": null,
+  "adversarial_25": null,
+  "task2_synthetic_20": null
+}

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinicalscribe-ai"
+version = "0.1.0"
+description = "ClinicalScribe AI: Resource-constrained bilingual (English + Hindi) clinical abbreviation disambiguation and clinical note structuring."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "pydantic>=2.0,<3.0",
+    "requests>=2.31.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+data = [
+    "datasets>=2.19.0",
+    "huggingface-hub>=0.23.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.4.0",
+]
+colab = [
+    "torch>=2.3.0",
+    "transformers>=4.44.0",
+    "peft>=0.12.0",
+    "bitsandbytes>=0.43.0",
+    "trl>=0.9.6",
+    "accelerate>=0.33.0",
+    "datasets>=2.19.0",
+    "huggingface-hub>=0.23.0",
+    "scipy>=1.13.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v"

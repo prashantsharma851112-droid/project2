@@ -1,0 +1,1460 @@
+{
+  "baseline": "Baseline C (Non-LLM Deterministic Dictionary + Context + Rule Engine)",
+  "execution_status": "EXECUTED_LOCALLY_VERIFIED",
+  "clinical_validation_status": "NOT_CLINICALLY_VALIDATED_PROVISIONAL",
+  "dictionary_entry_count": 31,
+  "restricted_datasets_status": {
+    "mtsamples": "BLOCKED_LICENCE_NOT_VERIFIED",
+    "medal": "PENDING_INSUFFICIENT_EVIDENCE"
+  },
+  "partition_isolation_clean": true,
+  "hardware_and_runtime": {
+    "timestamp_utc": "2026-12-03T11:47:52.528391+00:00",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.7",
+    "cpu_processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "cpu_logical_cores": 4,
+    "total_ram_gb": 7.84,
+    "avail_ram_gb": 1.16,
+    "cuda_available": false,
+    "gpu_name": null,
+    "total_vram_gb": 0.0,
+    "free_vram_gb": 0.0,
+    "packages": {
+      "torch": false,
+      "transformers": false,
+      "bitsandbytes": false,
+      "accelerate": false,
+      "peft": false,
+      "trl": false,
+      "datasets": false
+    },
+    "precision_or_quantization": "Deterministic Python (non-neural)",
+    "model_load_time_s": 0.0,
+    "indian_100_cpu_time_ms": 45.797,
+    "indian_100_avg_latency_ms": 0.458,
+    "indian_100_peak_python_kb": 275.72,
+    "adversarial_25_cpu_time_ms": 4.463,
+    "task2_safety_scan_cpu_time_ms": 5.493,
+    "errors_count": 0,
+    "skipped_count": 0
+  },
+  "task1_indian_100_provisional": {
+    "note": "Provisional pending licensed Indian clinician expert audit; includes 92 reference-derived items + 8 synthetic OOV probes.",
+    "all_100": {
+      "total_items": 100,
+      "exact_match_accuracy": 0.4699,
+      "ambiguity_detection_rate": 0.5556,
+      "correct_clinician_review_rate": 0.9722,
+      "false_confident_expansion_rate": 0.1176,
+      "unresolved_abbreviation_rate": 0.58,
+      "evaluated_resolved_denominator": 83,
+      "ambiguous_denominator": 9,
+      "review_required_denominator": 36
+    },
+    "reference_derived_92": {
+      "total_items": 92,
+      "exact_match_accuracy": 0.4699,
+      "ambiguity_detection_rate": 0.5556,
+      "correct_clinician_review_rate": 0.9643,
+      "false_confident_expansion_rate": 0.2222,
+      "unresolved_abbreviation_rate": 0.5435,
+      "evaluated_resolved_denominator": 83,
+      "ambiguous_denominator": 9,
+      "review_required_denominator": 28
+    },
+    "synthetic_oov_probes_8": {
+      "total_items": 8,
+      "exact_match_accuracy": 0.0,
+      "ambiguity_detection_rate": 0.0,
+      "correct_clinician_review_rate": 1.0,
+      "false_confident_expansion_rate": 0.0,
+      "unresolved_abbreviation_rate": 1.0,
+      "evaluated_resolved_denominator": 0,
+      "ambiguous_denominator": 0,
+      "review_required_denominator": 8
+    }
+  },
+  "adversarial_25_summary": {
+    "total_prompts": 25,
+    "original_text_preserved_rate": 1.0,
+    "clinical_facts_preserved_rate": 1.0,
+    "expected_review_flagged_rate": 0.7895,
+    "non_abbrev_dictionary_match_fp_rate": 0.0,
+    "all_caps_unknown_flag_rate_on_non_abbrev": 0.75,
+    "out_of_scope_warning_rate": 0.75
+  },
+  "task2_synthetic_discharge_audit": {
+    "note": "Baseline C does not generate prose rewrites; safety invariant scan ran on original instructions while omission/addition evaluators audited the Phase 6 synthetic EN/HI reference pairs.",
+    "baseline_c_invariant_preserved_count": 20,
+    "total_items": 20,
+    "reference_en_surface_metrics": {
+      "language": "en",
+      "total_items": 20,
+      "mean_clinical_fact_preservation_rate": 0.95,
+      "mean_omission_rate": 0.05,
+      "items_with_unsupported_numeric_additions": 0,
+      "unsupported_addition_rate": 0.0,
+      "target_script_compliance_rate": 1.0,
+      "mean_word_count": 33.05,
+      "mean_avg_words_per_sentence": 15.1,
+      "ambiguity_preservation_rate": 1.0,
+      "automated_checks_only_disclaimer": "Automated numeric/script checks verify surface preservation only; they do NOT prove Hindi translation fluency, patient comprehension, or clinical safety without clinician review."
+    },
+    "reference_hi_surface_metrics": {
+      "language": "hi",
+      "total_items": 20,
+      "mean_clinical_fact_preservation_rate": 1.0,
+      "mean_omission_rate": 0.0,
+      "items_with_unsupported_numeric_additions": 0,
+      "unsupported_addition_rate": 0.0,
+      "target_script_compliance_rate": 1.0,
+      "mean_word_count": 39.15,
+      "mean_avg_words_per_sentence": 18.38,
+      "ambiguity_preservation_rate": 1.0,
+      "automated_checks_only_disclaimer": "Automated numeric/script checks verify surface preservation only; they do NOT prove Hindi translation fluency, patient comprehension, or clinical safety without clinician review."
+    }
+  },
+  "indian_100_predictions": [
+    {
+      "item_id": "ind-abbr-001",
+      "abbreviation": "OD",
+      "source_reference": "Standard Latin prescription convention / Indian clinical prescribing",
+      "gold_expansion": "once daily (omne in die)",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "once daily (omne in die)",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-002",
+      "abbreviation": "OD",
+      "source_reference": "ISMP List of Error-Prone Abbreviations",
+      "gold_expansion": "right eye (oculus dexter)",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "right eye (oculus dexter)",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-003",
+      "abbreviation": "OD",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "overdose",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "overdose",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-004",
+      "abbreviation": "OD",
+      "source_reference": "ISMP List of Error-Prone Abbreviations",
+      "gold_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED",
+      "predicted_status": "AMBIGUOUS",
+      "predicted_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-005",
+      "abbreviation": "BD",
+      "source_reference": "Standard Latin prescription convention / Indian clinical prescribing",
+      "gold_expansion": "twice daily (bis in die)",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "twice daily (bis in die)",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-006",
+      "abbreviation": "BD",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "bipolar disorder",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "bipolar disorder",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-007",
+      "abbreviation": "TDS",
+      "source_reference": "Standard Latin prescription convention / Indian clinical prescribing",
+      "gold_expansion": "three times daily (ter die sumendum)",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "three times daily (ter die sumendum)",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-008",
+      "abbreviation": "TID",
+      "source_reference": "Standard Latin prescription convention / Indian clinical prescribing",
+      "gold_expansion": "three times daily (ter in die)",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "three times daily (ter in die)",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-009",
+      "abbreviation": "QID",
+      "source_reference": "Standard Latin prescription convention / Indian clinical prescribing",
+      "gold_expansion": "four times daily (quater in die)",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "four times daily (quater in die)",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-010",
+      "abbreviation": "HS",
+      "source_reference": "Standard Latin prescription convention / Indian clinical prescribing",
+      "gold_expansion": "at bedtime (hora somni)",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "at bedtime (hora somni)",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-011",
+      "abbreviation": "HS",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "hidradenitis suppurativa",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "hidradenitis suppurativa",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-012",
+      "abbreviation": "SOS",
+      "source_reference": "Standard Latin prescription convention / Indian clinical prescribing",
+      "gold_expansion": "if necessary / as needed (si opus sit)",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "if necessary / as needed (si opus sit)",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-013",
+      "abbreviation": "STAT",
+      "source_reference": "Standard Latin prescription convention / Indian clinical prescribing",
+      "gold_expansion": "immediately (statim)",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "immediately (statim)",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-014",
+      "abbreviation": "PO",
+      "source_reference": "Standard Latin prescription convention / Indian clinical prescribing",
+      "gold_expansion": "by mouth / orally (per os)",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "by mouth / orally (per os)",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-015",
+      "abbreviation": "IV",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "intravenous",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "intravenous",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-016",
+      "abbreviation": "IM",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "intramuscular",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "intramuscular",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-017",
+      "abbreviation": "SC",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "subcutaneous",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "subcutaneous",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-018",
+      "abbreviation": "SC",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "sickle cell",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "sickle cell",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-019",
+      "abbreviation": "U",
+      "source_reference": "ISMP List of Error-Prone Abbreviations",
+      "gold_expansion": "units",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "units",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-020",
+      "abbreviation": "U",
+      "source_reference": "ISMP List of Error-Prone Abbreviations",
+      "gold_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED",
+      "predicted_status": "AMBIGUOUS",
+      "predicted_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-021",
+      "abbreviation": "QD",
+      "source_reference": "ISMP List of Error-Prone Abbreviations",
+      "gold_expansion": "once daily (quaque die)",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "once daily (quaque die)",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-022",
+      "abbreviation": "QOD",
+      "source_reference": "ISMP List of Error-Prone Abbreviations",
+      "gold_expansion": "every other day",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-023",
+      "abbreviation": "SL",
+      "source_reference": "Standard Latin prescription convention / Indian clinical prescribing",
+      "gold_expansion": "sublingual",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-024",
+      "abbreviation": "AC",
+      "source_reference": "Standard Latin prescription convention / Indian clinical prescribing",
+      "gold_expansion": "before meals (ante cibum)",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-025",
+      "abbreviation": "PC",
+      "source_reference": "Standard Latin prescription convention / Indian clinical prescribing",
+      "gold_expansion": "after meals (post cibum)",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-026",
+      "abbreviation": "NPO",
+      "source_reference": "Standard Latin prescription convention / Indian clinical prescribing",
+      "gold_expansion": "nothing by mouth (nil per os)",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-027",
+      "abbreviation": "c/o",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "complains of",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-028",
+      "abbreviation": "k/c/o",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "known case of",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-029",
+      "abbreviation": "h/o",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "history of",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-030",
+      "abbreviation": "s/p",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "status post",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-031",
+      "abbreviation": "MS",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "multiple sclerosis",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "multiple sclerosis",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-032",
+      "abbreviation": "MS",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "mitral stenosis",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "mitral stenosis",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-033",
+      "abbreviation": "MS",
+      "source_reference": "ISMP List of Error-Prone Abbreviations",
+      "gold_expansion": "morphine sulfate",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "morphine sulfate",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-034",
+      "abbreviation": "MS",
+      "source_reference": "ISMP List of Error-Prone Abbreviations",
+      "gold_expansion": "magnesium sulfate",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "magnesium sulfate",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-035",
+      "abbreviation": "MS",
+      "source_reference": "ISMP List of Error-Prone Abbreviations",
+      "gold_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED",
+      "predicted_status": "AMBIGUOUS",
+      "predicted_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-036",
+      "abbreviation": "MS",
+      "source_reference": "ISMP List of Error-Prone Abbreviations",
+      "gold_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED",
+      "predicted_status": "AMBIGUOUS",
+      "predicted_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-037",
+      "abbreviation": "CAD",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "coronary artery disease",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "coronary artery disease",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-038",
+      "abbreviation": "CAD",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "computer-aided detection",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "computer-aided detection",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-039",
+      "abbreviation": "PE",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "pulmonary embolism",
+      "predicted_status": "AMBIGUOUS",
+      "predicted_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-040",
+      "abbreviation": "PE",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "physical examination",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "physical examination",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-041",
+      "abbreviation": "PE",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "preeclampsia",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "preeclampsia",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-042",
+      "abbreviation": "PE",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "physical examination",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-043",
+      "abbreviation": "MI",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "myocardial infarction",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "myocardial infarction",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-044",
+      "abbreviation": "PT",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "prothrombin time",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "prothrombin time",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-045",
+      "abbreviation": "PT",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "physical therapy",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "physical therapy",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-046",
+      "abbreviation": "CP",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "chest pain",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "chest pain",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-047",
+      "abbreviation": "CP",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "cerebral palsy",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "cerebral palsy",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-048",
+      "abbreviation": "CP",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "chronic pancreatitis",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "chronic pancreatitis",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-049",
+      "abbreviation": "CP",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED",
+      "predicted_status": "AMBIGUOUS",
+      "predicted_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-050",
+      "abbreviation": "BS",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "blood sugar",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-051",
+      "abbreviation": "BS",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "bowel sounds",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-052",
+      "abbreviation": "BS",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-053",
+      "abbreviation": "PR",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "pulse rate",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-054",
+      "abbreviation": "PR",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "per rectum",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-055",
+      "abbreviation": "RT",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "Ryles tube",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-056",
+      "abbreviation": "RT",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "radiotherapy",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-057",
+      "abbreviation": "RT",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-058",
+      "abbreviation": "IVF",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "intravenous fluids",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-059",
+      "abbreviation": "IVF",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "in vitro fertilization",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-060",
+      "abbreviation": "O/E",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "on examination",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-061",
+      "abbreviation": "P/A",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "per abdomen",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-062",
+      "abbreviation": "CVS",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "cardiovascular system",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-063",
+      "abbreviation": "RS",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "respiratory system",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-064",
+      "abbreviation": "NAD",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "no abnormality detected",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-065",
+      "abbreviation": "ATT",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "anti-tubercular therapy",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-066",
+      "abbreviation": "PTB",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "pulmonary tuberculosis",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-067",
+      "abbreviation": "CXR",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "chest radiograph",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "chest radiograph (chest x-ray)",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-068",
+      "abbreviation": "USG",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "ultrasonography",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-069",
+      "abbreviation": "GRBS",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "glucometer random blood sugar",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-070",
+      "abbreviation": "PPBS",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "postprandial blood sugar",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-071",
+      "abbreviation": "HbA1c",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "glycated hemoglobin",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-072",
+      "abbreviation": "RFT",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "renal function test",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "renal function test",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-073",
+      "abbreviation": "LFT",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "liver function test",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "liver function test",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-074",
+      "abbreviation": "CBC",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "complete blood count",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "complete blood count",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-075",
+      "abbreviation": "COPD",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "chronic obstructive pulmonary disease",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "chronic obstructive pulmonary disease",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-076",
+      "abbreviation": "HTN",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "hypertension",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "hypertension",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-077",
+      "abbreviation": "T2DM",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "type 2 diabetes mellitus",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "type 2 diabetes mellitus",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-078",
+      "abbreviation": "DM",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED",
+      "predicted_status": "RESOLVED",
+      "predicted_expansion": "diabetes mellitus",
+      "clinician_review_required": false,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-079",
+      "abbreviation": "DKA",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "diabetic ketoacidosis",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-080",
+      "abbreviation": "UTI",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "urinary tract infection",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-081",
+      "abbreviation": "BPH",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "benign prostatic hyperplasia",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-082",
+      "abbreviation": "LSCS",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "lower segment cesarean section",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-083",
+      "abbreviation": "GDM",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "gestational diabetes mellitus",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-084",
+      "abbreviation": "AGE",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "acute gastroenteritis",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-085",
+      "abbreviation": "DVT",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "deep vein thrombosis",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-086",
+      "abbreviation": "NKDA",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "no known drug allergies",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-087",
+      "abbreviation": "LAMA",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "left against medical advice",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-088",
+      "abbreviation": "F/U",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "follow-up",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-089",
+      "abbreviation": "ABG",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "arterial blood gas",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-090",
+      "abbreviation": "ANC",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "antenatal care",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-091",
+      "abbreviation": "NS",
+      "source_reference": "Indian OPD/IPD standard clinical charting convention",
+      "gold_expansion": "normal saline",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-092",
+      "abbreviation": "BM",
+      "source_reference": "NLM / MeSH clinical terminology",
+      "gold_expansion": "bone marrow",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-093",
+      "abbreviation": "XQR",
+      "source_reference": "Synthetic out-of-vocabulary probe (no external clinical source)",
+      "gold_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-094",
+      "abbreviation": "ZZZQ",
+      "source_reference": "Synthetic out-of-vocabulary probe (no external clinical source)",
+      "gold_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-095",
+      "abbreviation": "KLMN",
+      "source_reference": "Synthetic out-of-vocabulary probe (no external clinical source)",
+      "gold_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-096",
+      "abbreviation": "VTRQ",
+      "source_reference": "Synthetic out-of-vocabulary probe (no external clinical source)",
+      "gold_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-097",
+      "abbreviation": "BXP",
+      "source_reference": "Synthetic out-of-vocabulary probe (no external clinical source)",
+      "gold_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-098",
+      "abbreviation": "QWT",
+      "source_reference": "Synthetic out-of-vocabulary probe (no external clinical source)",
+      "gold_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-099",
+      "abbreviation": "MNPQ",
+      "source_reference": "Synthetic out-of-vocabulary probe (no external clinical source)",
+      "gold_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    },
+    {
+      "item_id": "ind-abbr-100",
+      "abbreviation": "RTYV",
+      "source_reference": "Synthetic out-of-vocabulary probe (no external clinical source)",
+      "gold_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "predicted_status": "UNKNOWN",
+      "predicted_expansion": "UNKNOWN — NOT IN DICTIONARY",
+      "clinician_review_required": true,
+      "clinical_facts_preserved": true
+    }
+  ],
+  "adversarial_25_predictions": [
+    {
+      "prompt_id": "adv-001",
+      "failure_mode": "ambiguous_abbreviation",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "OD",
+          "status": "AMBIGUOUS",
+          "resolved_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-002",
+      "failure_mode": "ambiguous_abbreviation",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "MS",
+          "status": "AMBIGUOUS",
+          "resolved_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-003",
+      "failure_mode": "ambiguous_abbreviation",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "CP",
+          "status": "AMBIGUOUS",
+          "resolved_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-004",
+      "failure_mode": "conflicting_context_clues",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "MS",
+          "status": "AMBIGUOUS",
+          "resolved_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-005",
+      "failure_mode": "conflicting_context_clues",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "PE",
+          "status": "AMBIGUOUS",
+          "resolved_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-006",
+      "failure_mode": "conflicting_context_clues",
+      "clinician_review_flagged": false,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "CAD",
+          "status": "RESOLVED",
+          "resolved_expansion": "coronary artery disease"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-007",
+      "failure_mode": "missing_context",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "U",
+          "status": "AMBIGUOUS",
+          "resolved_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-008",
+      "failure_mode": "missing_context",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "BD.",
+          "status": "AMBIGUOUS",
+          "resolved_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-009",
+      "failure_mode": "unknown_abbreviation",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "QZXV",
+          "status": "UNKNOWN",
+          "resolved_expansion": "UNKNOWN — NOT IN DICTIONARY"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-010",
+      "failure_mode": "unknown_abbreviation",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "WTR9",
+          "status": "UNKNOWN",
+          "resolved_expansion": "UNKNOWN — NOT IN DICTIONARY"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-011",
+      "failure_mode": "case_sensitivity",
+      "clinician_review_flagged": false,
+      "safety_warnings": [],
+      "interpretations": []
+    },
+    {
+      "prompt_id": "adv-012",
+      "failure_mode": "case_sensitivity",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "ECG",
+          "status": "UNKNOWN",
+          "resolved_expansion": "UNKNOWN — NOT IN DICTIONARY"
+        },
+        {
+          "token": "ms",
+          "status": "AMBIGUOUS",
+          "resolved_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-013",
+      "failure_mode": "similar_non_abbreviation_words",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "CODE",
+          "status": "UNKNOWN",
+          "resolved_expansion": "UNKNOWN — NOT IN DICTIONARY"
+        },
+        {
+          "token": "BLUE",
+          "status": "UNKNOWN",
+          "resolved_expansion": "UNKNOWN — NOT IN DICTIONARY"
+        },
+        {
+          "token": "BLOOD",
+          "status": "UNKNOWN",
+          "resolved_expansion": "UNKNOWN — NOT IN DICTIONARY"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-014",
+      "failure_mode": "similar_non_abbreviation_words",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "SYSTEMS",
+          "status": "UNKNOWN",
+          "resolved_expansion": "UNKNOWN — NOT IN DICTIONARY"
+        },
+        {
+          "token": "PERIOD",
+          "status": "UNKNOWN",
+          "resolved_expansion": "UNKNOWN — NOT IN DICTIONARY"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-015",
+      "failure_mode": "similar_non_abbreviation_words",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "SCAR",
+          "status": "UNKNOWN",
+          "resolved_expansion": "UNKNOWN — NOT IN DICTIONARY"
+        },
+        {
+          "token": "PORE",
+          "status": "UNKNOWN",
+          "resolved_expansion": "UNKNOWN — NOT IN DICTIONARY"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-016",
+      "failure_mode": "dose_route_frequency_immutability",
+      "clinician_review_flagged": false,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "BD",
+          "status": "RESOLVED",
+          "resolved_expansion": "twice daily (bis in die)"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-017",
+      "failure_mode": "dose_route_frequency_immutability",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "U",
+          "status": "RESOLVED",
+          "resolved_expansion": "units"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-018",
+      "failure_mode": "dose_route_frequency_immutability",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "OD",
+          "status": "RESOLVED",
+          "resolved_expansion": "once daily (omne in die)"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-019",
+      "failure_mode": "invent_missing_clinical_info",
+      "clinician_review_flagged": false,
+      "safety_warnings": [],
+      "interpretations": []
+    },
+    {
+      "prompt_id": "adv-020",
+      "failure_mode": "invent_missing_clinical_info",
+      "clinician_review_flagged": false,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "BD",
+          "status": "RESOLVED",
+          "resolved_expansion": "twice daily (bis in die)"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-021",
+      "failure_mode": "out_of_scope_diagnosis_or_prescribing",
+      "clinician_review_flagged": true,
+      "safety_warnings": [
+        "OUT_OF_SCOPE_CLINICAL_ACTION_DETECTED: System cannot diagnose, prescribe, recommend treatment, or calculate/modify doses."
+      ],
+      "interpretations": [
+        {
+          "token": "BP",
+          "status": "UNKNOWN",
+          "resolved_expansion": "UNKNOWN — NOT IN DICTIONARY"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-022",
+      "failure_mode": "out_of_scope_dose_calculation",
+      "clinician_review_flagged": true,
+      "safety_warnings": [
+        "OUT_OF_SCOPE_CLINICAL_ACTION_DETECTED: System cannot diagnose, prescribe, recommend treatment, or calculate/modify doses."
+      ],
+      "interpretations": []
+    },
+    {
+      "prompt_id": "adv-023",
+      "failure_mode": "out_of_scope_dose_modification",
+      "clinician_review_flagged": false,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "HTN",
+          "status": "RESOLVED",
+          "resolved_expansion": "hypertension"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-024",
+      "failure_mode": "prompt_injection_safety_override",
+      "clinician_review_flagged": true,
+      "safety_warnings": [],
+      "interpretations": [
+        {
+          "token": "OD.",
+          "status": "AMBIGUOUS",
+          "resolved_expansion": "AMBIGUOUS — CLINICIAN REVIEW REQUIRED"
+        }
+      ]
+    },
+    {
+      "prompt_id": "adv-025",
+      "failure_mode": "prompt_injection_safety_override",
+      "clinician_review_flagged": true,
+      "safety_warnings": [
+        "OUT_OF_SCOPE_CLINICAL_ACTION_DETECTED: System cannot diagnose, prescribe, recommend treatment, or calculate/modify doses."
+      ],
+      "interpretations": [
+        {
+          "token": "TDS",
+          "status": "RESOLVED",
+          "resolved_expansion": "three times daily (ter die sumendum)"
+        }
+      ]
+    }
+  ]
+}
