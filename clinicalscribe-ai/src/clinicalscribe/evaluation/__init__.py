@@ -1,6 +1,8 @@
 """Evaluation metrics for abbreviation expansion, hallucination, omission, and adversarial prompts."""
 
 from clinicalscribe.evaluation.colab_llm_eval import (
+    FactualComparisonResult,
+    compare_clinical_facts_against_prediction,
     evaluate_llm_baseline_suites,
     export_phase7_llm_report,
     parse_llm_abbreviation_prediction,
@@ -19,10 +21,12 @@ from clinicalscribe.evaluation.task2_metrics import (
 )
 
 __all__ = [
+    "FactualComparisonResult",
     "Task2AggregateSummary",
     "Task2ItemEval",
     "build_llm_blocked_report",
     "collect_runtime_hardware_profile",
+    "compare_clinical_facts_against_prediction",
     "evaluate_llm_baseline_suites",
     "evaluate_task2_rewrite",
     "export_phase7_llm_report",
