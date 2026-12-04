@@ -1,59 +1,43 @@
 # ClinicalScribe AI
 
-Bilingual (English + Hindi / Devanagari) clinical abbreviation disambiguation and clinical note structuring under strict edge/low-VRAM (`<= 8 GB` GPU) and offline CPU inference constraints.
+Repository root for **ClinicalScribe AI**, a bilingual (English + Devanagari Hindi) clinical abbreviation disambiguation and discharge-instruction simplification research prototype.
 
-## Model Selection & Parameter Governance
+> **Research & Safety Notice:** ClinicalScribe AI is a **documentation-support research prototype**, not a clinical decision-making, diagnostic, or prescribing system (`NOT_CLINICALLY_VALIDATED`). No trained model weights, LoRA adapters, or quantized model exports exist in this repository.
 
-| Role | Model | Safetensors Params | Gated | License | Notes |
-| --- | --- | ---: | :---: | :---: | --- |
-| Primary (Fine-tuned via QLoRA 4-bit) | `Qwen/Qwen2.5-1.5B-Instruct` | `1,543,714,304` (~1.54B) | No | `apache-2.0` | **Mandatory disclosure:** ~1.54B actual parameters slightly exceeds the preferred 1.5B threshold while remaining well below the 3.0B maximum. |
-| Fallback | `Qwen/Qwen2.5-0.5B-Instruct` | `494,032,768` (~0.49B) | No | `apache-2.0` | Strictly `< 1.5B`; used if memory or training fails on Primary. |
-| Baseline B (7B–14B Zero-shot) | `Qwen/Qwen2.5-7B-Instruct` | `7,615,616,512` (~7.62B) | No | `apache-2.0` | Evaluated zero-shot in 4-bit NF4 on Google Colab T4. |
+---
 
-## Project Structure
+## Project Directory & Documentation
 
-```text
-clinicalscribe-ai/
-├── configs/
-│   ├── project.toml          # Model governance, hardware, dataset, and compliance specs
-│   └── qlora.toml            # 4-bit NF4 QLoRA hyperparameters (<= 8 GB VRAM)
-├── data/
-│   ├── raw/                  # Raw downloaded dataset snapshots (gitignored)
-│   ├── interim/              # Audited & deduplicated intermediate artifacts (gitignored)
-│   ├── processed/            # Clean train/val/test splits (gitignored)
-│   └── eval/                 # Independent 100-item Indian clinical abbrev set & adversarial prompts
-├── docs/
-│   ├── architecture.md       # System & data pipeline architecture
-│   ├── model_card/           # One-page model card scaffold
-│   └── report/               # Four-page technical report scaffold
-├── models/
-│   ├── adapters/             # Saved QLoRA adapters (gitignored)
-│   └── quantized/            # Quantized offline inference artifacts (gitignored)
-├── notebooks/                # Three Google Colab notebooks (prepared in Phase 5)
-├── reports/
-│   ├── audits/               # Dataset provenance, licence, schema & duplicate audits
-│   ├── benchmarks/           # CPU latency, VRAM, hallucination & omission benchmarks
-│   └── figures/              # Report charts
-├── scripts/                  # CLI entrypoints for Phases 2–4
-├── src/clinicalscribe/       # Core Python package
-└── tests/                    # Automated verification tests
+All project code, configuration, evaluation datasets, notebooks, tests, and audit reports live inside **`clinicalscribe-ai/`**:
+
+- **Full Project README:** [clinicalscribe-ai/README.md](clinicalscribe-ai/README.md)
+- **Technical Report (3 A4 pages, max 4):** [clinicalscribe-ai/docs/report/four_page_report.md](clinicalscribe-ai/docs/report/four_page_report.md)
+- **Model Card (1 A4 page):** [clinicalscribe-ai/docs/model_card/model_card.md](clinicalscribe-ai/docs/model_card/model_card.md)
+- **Baseline Comparison:** [clinicalscribe-ai/reports/baselines/phase7_comparison.md](clinicalscribe-ai/reports/baselines/phase7_comparison.md)
+- **Colab Execution Guide:** [clinicalscribe-ai/docs/audits/phase7b_colab_execution_guide.md](clinicalscribe-ai/docs/audits/phase7b_colab_execution_guide.md)
+- **AI Assistance Disclosure:** [clinicalscribe-ai/docs/audits/ai_assistance_disclosure.md](clinicalscribe-ai/docs/audits/ai_assistance_disclosure.md)
+
+---
+
+## Current Execution Status (4 December 2026)
+
+- **Baseline C (Non-LLM Deterministic System):** **Executed locally** (`EXECUTED_LOCALLY_VERIFIED` across 100 provisional Indian abbreviation items, 25 adversarial prompts, and 20 synthetic discharge instructions).
+- **Baseline A (`Qwen/Qwen2.5-1.5B-Instruct` zero-shot SLM) & Baseline B (`Qwen/Qwen2.5-7B-Instruct` 4-bit NF4):** **Not executed** (`BLOCKED_NOT_EXECUTED_ON_COLAB`; no CUDA GPU or `torch`/`transformers`/`bitsandbytes` in the local environment).
+- **QLoRA Training & Quantization:** **Not performed** (no fine-tuned adapter or quantized GGUF model exists; `mtsamples` training rights are `BLOCKED_LICENCE_NOT_VERIFIED` and `medal` is `PENDING_INSUFFICIENT_EVIDENCE`).
+
+---
+
+## Quickstart (Non-LLM Baseline C Demo & Tests)
+
+Run commands from inside **`clinicalscribe-ai/`**:
+
+```powershell
+cd clinicalscribe-ai
+python -m pip install -r requirements.txt
+
+# Run the minimal offline CLI demo (Baseline C on synthetic examples)
+python scripts/demo_cli.py
+
+# Run the full automated test suite (58 tests covering engineering & safety checks)
+pytest
 ```
-
-## Compliance Checklist
-
-- [ ] Both compulsory clinical NLP tasks implemented and evaluated
-- [ ] Independent 100-item Indian clinical abbreviation test set
-- [ ] Three baselines (non-LLM abbreviation baseline + zero-shot `Qwen2.5-1.5B-Instruct` + zero-shot `Qwen2.5-7B-Instruct`)
-- [ ] 20–30 adversarial prompts
-- [ ] Hallucination and omission measurements
-- [ ] `<= 8 GB` GPU training memory verified
-- [ ] Quantized final model + offline CPU inference + CPU speed benchmarks
-- [ ] Four-page technical report & one-page model card completed with real observed results
-
-## Execution Phases
-
-1. **Phase 1 (Complete pending sign-off):** Project directory and complete structure.
-2. **Phase 2:** Dataset verification & audit (MeDAL and MTSamples provenance, license, underlying content terms, schema, record count, duplicate count).
-3. **Phase 3:** Reproducible data cleaning, duplicate detection, and contamination checks.
-4. **Phase 4:** Non-LLM abbreviation baseline.
-5. **Phase 5:** Three Google Colab notebooks.
